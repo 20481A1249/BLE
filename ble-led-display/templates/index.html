@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLE LED Display Controller</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🪟 BLE LED Display Controller</h1>
+            <p>Scan nearby BLE devices (ESP32, earbuds, sensors...)</p>
+        </header>
+
+        <main>
+            <section id="scan-section">
+                <button id="scan-btn" class="btn-primary">🔍 Scan for Devices</button>
+            <div id="status" class="status info">Click Scan to discover all BLE devices</div>
+            </section>
+
+            <section id="devices-section" class="hidden">
+                <h2>Available Devices</h2>
+                <div id="devices-list"></div>
+            </section>
+
+            <section id="message-section" class="hidden">
+                <h2>Send Message</h2>
+                <div class="connected-info">
+                    <span id="connected-device">Connected: <strong>None</strong></span>
+                    <button id="disconnect-btn" class="btn-secondary">Disconnect</button>
+                </div>
+                <textarea id="message-input" placeholder="Enter message for LED display..." rows="4"></textarea>
+                <button id="send-btn" class="btn-primary">📤 Send Message</button>
+                <div id="send-status"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
